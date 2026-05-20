@@ -1,0 +1,333 @@
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding-top: 90px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* grid background */
+.hero-grid-bg {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+  pointer-events: none;
+}
+
+/* glow orbs */
+.hero-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+}
+.hero-orb-1 { width: 500px; height: 500px; background: rgba(0,220,255,0.06); top: -100px; right: -100px; }
+.hero-orb-2 { width: 300px; height: 300px; background: rgba(255,112,67,0.05); bottom: 100px; left: 100px; }
+
+/* ─── LEFT ─── */
+.hero-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 80px 60px;
+  position: relative;
+  z-index: 1;
+}
+.hero-left > * {
+  animation: fadeUp 0.7s both;
+}
+.hero-eyebrow { animation-delay: 0.1s; }
+.hero-name    { animation-delay: 0.2s; }
+.hero-role    { animation-delay: 0.3s; }
+.hero-desc    { animation-delay: 0.4s; }
+.hero-actions { animation-delay: 0.5s; }
+
+.hero-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.hero-eyebrow::before {
+  content: '';
+  width: 32px; height: 1px;
+  background: var(--cyan);
+}
+
+.hero-name {
+  font-family: var(--font-display);
+  font-size: clamp(48px, 5vw, 76px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin-bottom: 20px;
+}
+.hero-name .first { color: var(--text); }
+.hero-name .last  {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--cyan);
+  display: block;
+}
+
+.hero-role {
+  font-family: var(--font-display);
+  font-size: clamp(16px, 1.8vw, 20px);
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-bottom: 32px;
+}
+.hero-role em { color: var(--orange); font-style: normal; }
+
+.hero-desc {
+  font-size: 15px;
+  color: var(--text-muted);
+  line-height: 1.8;
+  max-width: 440px;
+  margin-bottom: 44px;
+}
+
+.hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+
+/* ─── CURSOR ─── */
+.cursor {
+  display: inline-block;
+  width: 3px; height: 1.1em;
+  background: var(--cyan);
+  vertical-align: text-bottom;
+  animation: blink 1s step-end infinite;
+  margin-left: 2px;
+}
+
+/* ─── RIGHT / CODE CARD ─── */
+.hero-right {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 60px;
+  position: relative;
+  z-index: 1;
+  animation: fadeUp 0.7s 0.35s both;
+}
+
+.hero-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 32px;
+  width: 100%;
+  max-width: 380px;
+  position: relative;
+}
+.hero-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--cyan), var(--orange));
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+.card-dot { width: 10px; height: 10px; border-radius: 50%; }
+.cd-r { background: #ff5f57; }
+.cd-y { background: #febc2e; }
+.cd-g { background: #28c840; }
+.card-filename {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-faint);
+  margin-left: auto;
+}
+
+.code-block {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.9;
+}
+.code-ln  { color: var(--text-faint); user-select: none; margin-right: 20px; }
+.kw       { color: #c792ea; }
+.fn       { color: #82aaff; }
+.str      { color: #c3e88d; }
+.prop     { color: var(--cyan); }
+.val      { color: var(--orange); }
+.cm       { color: var(--text-faint); font-style: italic; }
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 24px;
+}
+.stat-box {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  padding: 14px;
+  text-align: center;
+}
+.stat-num {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--cyan);
+  display: block;
+}
+.stat-lbl {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--text-faint);
+  text-transform: uppercase;
+}
+
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 80px; }
+  .hero-left  { padding: 60px 24px 40px; }
+  .hero-right { padding: 0 24px 60px; }
+  
+  .hero-name {
+    font-size: clamp(32px, 8vw, 56px);
+    margin-bottom: 16px;
+  }
+  
+  .hero-role {
+    font-size: clamp(14px, 4vw, 18px);
+    margin-bottom: 24px;
+  }
+  
+  .hero-eyebrow {
+    font-size: 11px;
+    margin-bottom: 16px;
+  }
+  
+  .hero-desc {
+    font-size: 14px;
+    max-width: 100%;
+    margin-bottom: 32px;
+  }
+  
+  .hero-card {
+    max-width: 100%;
+    padding: 20px;
+  }
+  
+  .code-block {
+    font-size: 11px;
+    line-height: 1.7;
+  }
+  
+  .code-ln {
+    margin-right: 12px;
+  }
+  
+  .hero-stats {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  
+  .stat-box {
+    padding: 12px;
+  }
+  
+  .stat-num {
+    font-size: 20px;
+  }
+  
+  .stat-lbl {
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-left {
+    padding: 48px 20px 32px;
+  }
+  
+  .hero-right {
+    padding: 0 20px 48px;
+  }
+  
+  .hero-name {
+    font-size: clamp(28px, 7vw, 42px);
+    margin-bottom: 12px;
+  }
+  
+  .hero-name .last {
+    -webkit-text-stroke: 1px var(--cyan);
+  }
+  
+  .hero-role {
+    font-size: clamp(13px, 3.5vw, 16px);
+    margin-bottom: 20px;
+  }
+  
+  .hero-eyebrow {
+    font-size: 10px;
+    margin-bottom: 12px;
+    gap: 8px;
+  }
+  
+  .hero-eyebrow::before {
+    width: 20px;
+  }
+  
+  .hero-desc {
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 24px;
+  }
+  
+  .hero-actions {
+    gap: 12px;
+  }
+  
+  .hero-card {
+    padding: 16px;
+  }
+  
+  .code-block {
+    font-size: 10px;
+    line-height: 1.6;
+  }
+  
+  .code-ln {
+    margin-right: 10px;
+  }
+  
+  .card-dot {
+    width: 8px;
+    height: 8px;
+  }
+  
+  .card-filename {
+    font-size: 10px;
+  }
+  
+  .hero-stats {
+    gap: 8px;
+    margin-top: 12px;
+  }
+  
+  .stat-box {
+    padding: 10px;
+  }
+  
+  .stat-num {
+    font-size: 18px;
+  }
+  
+  .stat-lbl {
+    font-size: 8px;
+  }
+}

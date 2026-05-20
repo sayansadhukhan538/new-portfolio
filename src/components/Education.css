@@ -1,0 +1,15 @@
+/* Reuses .exp-container, .exp-job, .exp-meta, .exp-title, .exp-company, .exp-period
+   from Experience.css — just needs the extra note style */
+
+.edu-note {
+  margin-top: 12px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+.edu-gpa {
+  color: var(--cyan);
+  font-weight: 700;
+}
+
+/* Import shared job styles */
+@import './Experience.css';

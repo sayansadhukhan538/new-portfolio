@@ -1,0 +1,177 @@
+/* ─── RESET ─── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ─── DESIGN TOKENS ─── */
+:root {
+  --bg:          #060810;
+  --bg2:         #0c1020;
+  --bg3:         #111828;
+  --surface:     #141c2e;
+  --surface2:    #1a2438;
+  --border:      rgba(0, 220, 255, 0.12);
+  --cyan:        #00dcff;
+  --cyan-dim:    rgba(0, 220, 255, 0.15);
+  --orange:      #ff7043;
+  --orange-dim:  rgba(255, 112, 67, 0.15);
+  --text:        #e8eef8;
+  --text-muted:  #7a8aaa;
+  --text-faint:  #3a4a6a;
+
+  --font-display: 'Syne', sans-serif;
+  --font-mono:    'Space Mono', monospace;
+  --font-body:    'DM Sans', sans-serif;
+
+  --glow:    0 0 24px rgba(0, 220, 255, 0.3), 0 0 48px rgba(0, 220, 255, 0.1);
+  --glow-sm: 0 0 12px rgba(0, 220, 255, 0.2);
+}
+
+/* ─── BASE ─── */
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ─── NOISE OVERLAY ─── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.025;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar         { width: 4px; }
+::-webkit-scrollbar-track   { background: var(--bg); }
+::-webkit-scrollbar-thumb   { background: var(--cyan); border-radius: 2px; }
+
+/* ─── SHARED SECTION ─── */
+.section {
+  padding: 120px 60px;
+}
+.section--alt {
+  background: var(--bg2);
+}
+
+/* ─── SHARED SECTION HEADER ─── */
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+.section-label--center {
+  justify-content: center;
+}
+.section-label--center::after {
+  display: none;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin-bottom: 60px;
+}
+.section-title em {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--cyan);
+  font-style: normal;
+}
+
+/* ─── TAGS ─── */
+.tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--cyan);
+  background: var(--cyan-dim);
+  border: 1px solid rgba(0, 220, 255, 0.2);
+  padding: 4px 10px;
+}
+.tag--orange {
+  color: var(--orange);
+  background: var(--orange-dim);
+  border-color: rgba(255, 112, 67, 0.2);
+}
+
+/* ─── BUTTONS ─── */
+.btn-primary {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--bg);
+  background: var(--cyan);
+  padding: 14px 32px;
+  display: inline-block;
+  transition: opacity 0.2s, box-shadow 0.2s;
+}
+.btn-primary:hover {
+  opacity: 0.9;
+  box-shadow: var(--glow);
+}
+.btn-outline {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--text-muted);
+  border: 1px solid var(--surface2);
+  padding: 14px 32px;
+  display: inline-block;
+  transition: border-color 0.2s, color 0.2s;
+}
+.btn-outline:hover {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+/* ─── SCROLL REVEAL ─── */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  .section { padding: 80px 24px; }
+}

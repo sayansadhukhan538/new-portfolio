@@ -1,0 +1,21 @@
+.footer {
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  padding: 28px 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.footer p {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-faint);
+}
+.footer-name { color: var(--cyan); }
+.footer-location { color: var(--text-faint); }
+
+@media (max-width: 900px) {
+  .footer { padding: 24px; }
+}
