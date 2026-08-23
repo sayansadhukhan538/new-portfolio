@@ -80,7 +80,41 @@
   font-size: 15px;
   font-weight: 700;
   color: var(--cyan);
+}
+.proj-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
   margin-bottom: 12px;
+}
+.store-links {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.store-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+.store-link svg {
+  font-size: 18px;
+}
+.store-link--google:hover {
+  color: var(--cyan);
+  border-color: var(--cyan);
+  background: var(--cyan-dim);
+}
+.store-link--apple:hover {
+  color: var(--orange);
+  border-color: var(--orange);
+  background: var(--orange-dim);
 }
 
 .exp-project ul {

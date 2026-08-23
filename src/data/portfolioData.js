@@ -1,7 +1,7 @@
 // ─── PERSONAL INFO ───────────────────────────────────────────────────────────
 export const personal = {
   name: { first: "Sayan", last: "Sadhukhan" },
-  email: "sayansadhukhan10@gmail.com",
+  email: "sayan.sadhukhan.dev@gmail.com",
   phone: "+91 98516 00162",
   linkedin: "https://www.linkedin.com/in/sayan-sadhukhan-4413801a1/", // ← replace with your actual LinkedIn URL
   location: "Kolkata, West Bengal, India",
@@ -13,17 +13,19 @@ export const personal = {
 // ─── STATS ───────────────────────────────────────────────────────────────────
 export const stats = [
   { num: "2+", label: "Years Exp." },
-  { num: "5+", label: "Apps Built" },
-  { num: "30%", label: "Faster Delivery" },
+  { num: "6+", label: "Apps Built" },
+  { num: "36%", label: "Faster Delivery" },
   { num: "8.60", label: "GPA Score" },
 ];
 
 // ─── TYPING ROLES ─────────────────────────────────────────────────────────────
 export const typingRoles = [
-  "React Native & React.js Developer",
+  "React Native Developer",
   "Mobile App Developer",
+  "React.js Developer",
+  "Web Developer",
+  "Full Stack Developer",
   "Frontend Engineer",
-  "TypeScript Enthusiast",
 ];
 
 // ─── EXPERIENCE ──────────────────────────────────────────────────────────────
@@ -36,6 +38,36 @@ export const experience = [
     period: "May 2024 – Present",
     projects: [
       {
+        id: "proj-e",
+        name: "DoorBell – Daily Tracker App (React Native Expo)",
+        storeLinks: {
+          googlePlay:
+            "https://play.google.com/store/apps/details?id=com.utkallabs.doorbell",
+          appStore:
+            "https://apps.apple.com/in/app/doorbell-daily-tracker/id6786612147",
+        },
+        bullets: [
+          "First end-to-end Play Store & App Store deployment — owned the full lifecycle from development to production release.",
+          "Implemented local notifications with Expo Notifications and built a robust reminder system with snooze functionality.",
+          "Integrated Google Sign-In (Google Cloud Console) with SQLite local database and Google Drive backup/restore — enabling seamless data migration across devices (similar to WhatsApp backup).",
+          "Handled app signing, Play Console setup, release management, and optimized UX for reliable notification edge cases.",
+        ],
+      },
+      {
+        id: "proj-d",
+        name: "Credit Card Financial Management Fintech App (React Native CLI)",
+        storeLinks: {
+          googlePlay:
+            "https://play.google.com/store/apps/details?id=com.ccperks",
+          appStore: "https://apps.apple.com/in/app/ccperk/id6747616846",
+        },
+        bullets: [
+          "Built cashback tracking, expense management, and rewards features with OAuth integration for Gmail, Outlook, and Yahoo to parse email receipts.",
+          "Implemented deep linking with referral-code-based sign-up flow and Google AdSense for daily reward claims.",
+          "Leveraged GitHub Copilot and GPT-4.1 to accelerate UI component scaffolding.",
+        ],
+      },
+      {
         id: "proj-a",
         name: "AI-Powered Job Search Platform (React.js)",
         bullets: [
@@ -47,7 +79,11 @@ export const experience = [
       },
       {
         id: "proj-b",
-        name: "Referral Tracking Mobile App (React Native)",
+        name: "Referral Tracking Mobile App (React Native CLI)",
+        storeLinks: {
+          googlePlay:
+            "https://play.google.com/store/apps/details?id=com.aifscwmobile",
+        },
         bullets: [
           "Developed cross-platform referral management app for a US-based fencing company using React Native (CLI).",
           "Integrated Firebase Authentication and Firestore for real-time data sync and secure user management.",
@@ -60,15 +96,6 @@ export const experience = [
         bullets: [
           "Designed and shipped a location-aware exam-finder app integrating GPS services for nearby exam centers, food, and lodging.",
           "Implemented push notifications and deep linking for better user engagement and retention.",
-        ],
-      },
-      {
-        id: "proj-d",
-        name: "Credit Card Financial Management App (React Native)",
-        bullets: [
-          "Built cashback tracking, expense management, and rewards features with OAuth integration for Gmail, Outlook, and Yahoo to parse email receipts.",
-          "Implemented deep linking with referral-code-based sign-up flow and Google AdSense for daily reward claims.",
-          "Leveraged GitHub Copilot and GPT-4.1 to accelerate UI component scaffolding.",
         ],
       },
     ],
@@ -198,7 +225,8 @@ export const skillGroups = [
     skills: [
       "Deep Linking",
       "Push Notifications",
-      "Google Maps SDK",
+      "Google Cloud Console",
+      "SQLite",
       "Zoom SDK",
       "DnD Kit",
       "Recharts",

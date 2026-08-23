@@ -43,7 +43,7 @@
 .hero-eyebrow { animation-delay: 0.1s; }
 .hero-name    { animation-delay: 0.2s; }
 .hero-role    { animation-delay: 0.3s; }
-.hero-desc    { animation-delay: 0.4s; }
+.hero-desc-wrap { animation: fadeUp 0.7s 0.4s both; }
 .hero-actions { animation-delay: 0.5s; }
 
 .hero-eyebrow {
@@ -87,12 +87,32 @@
 }
 .hero-role em { color: var(--orange); font-style: normal; }
 
+.hero-desc-wrap {
+  position: relative;
+  max-width: 440px;
+  margin-bottom: 44px;
+  isolation: isolate;
+  overflow: visible;
+}
+.hero-desc-wrap::before {
+  content: '';
+  position: absolute;
+  inset: -28px -42px;
+  z-index: 0;
+  background: linear-gradient(105deg, transparent 10%, rgba(0, 220, 255, 0.38) 42%, rgba(255, 112, 67, 0.28) 55%, transparent 88%);
+  background-size: 220% 100%;
+  filter: blur(20px);
+  opacity: 0.85;
+  animation: summaryLight 3.5s linear infinite;
+  pointer-events: none;
+}
 .hero-desc {
   font-size: 15px;
   color: var(--text-muted);
   line-height: 1.8;
-  max-width: 440px;
-  margin-bottom: 44px;
+  position: relative;
+  z-index: 1;
+  margin: 0;
 }
 
 .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
@@ -247,6 +267,11 @@
   .stat-lbl {
     font-size: 9px;
   }
+}
+
+@keyframes summaryLight {
+  0% { background-position: 120% 0; }
+  100% { background-position: -20% 0; }
 }
 
 @media (max-width: 600px) {
