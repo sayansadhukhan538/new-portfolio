@@ -25,7 +25,7 @@ function CodeCard() {
         <div className="card-dot cd-r" />
         <div className="card-dot cd-y" />
         <div className="card-dot cd-g" />
-        <span className="card-filename">developer.ts</span>
+        <span className="card-filename">developer-lock.json</span>
       </div>
 
       <div className="code-block">
@@ -46,7 +46,7 @@ function CodeCard() {
         <CodeLine n="04">
           &nbsp;&nbsp;<span className="prop">experience</span>
           {": "}
-          <span className="val">2</span>
+          <span className="val">"^2.04"</span>
           <span className="cm"> // years</span>,
         </CodeLine>
         <CodeLine n="05">
@@ -60,7 +60,8 @@ function CodeCard() {
           &nbsp;&nbsp;&nbsp;&nbsp;<span className="str">"React.js"</span>,
         </CodeLine>
         <CodeLine n="08">
-          &nbsp;&nbsp;&nbsp;&nbsp;<span className="str">"TypeScript"</span>,
+          &nbsp;&nbsp;&nbsp;&nbsp;
+          <span className="str">"Front-end Development"</span>,
         </CodeLine>
         <CodeLine n="09">&nbsp;&nbsp;{"],"} </CodeLine>
         <CodeLine n="10">
