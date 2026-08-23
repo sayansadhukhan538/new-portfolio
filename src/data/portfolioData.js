@@ -247,10 +247,10 @@ export const aiTools = [
 export const education = [
   {
     id: "edu-1",
-    degree: "B.Sc. Computer Science & Information Technology",
+    degree: "B.Tech in Computer Science & Information Technology",
     school: "University of Engineering and Management, Kolkata",
     period: "Jul 2019 – May 2023",
-    note: "GPA: 8.60 / 10",
+    note: "GPA: 8.60",
   },
   {
     id: "edu-2",
